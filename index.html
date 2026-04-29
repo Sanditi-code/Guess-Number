@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number Guessing Game</title>
+    <style>body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e6ebff, #0004ff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: linear-gradient(#deffdd, #00ff26);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    width: 500px;
+}
+
+input {
+    padding: 10px;
+    width: 200px;
+    border-radius: 6px;
+    border: 1px solid #888;
+    margin: 10px;
+    font-size: 16px;
+    background: linear-gradient(#b7f8db,#50a7c2);
+}
+
+.button{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:20px;
+}
+
+button{
+    gap:20px;
+    margin-top:20px;
+    margin: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    background: linear-gradient(#ffd6d6, #ff0606);
+    transition:0.2s;
+    border-radius: 22px;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: linear-gradient(#aebdff, #4c00ff);
+    transform: scale(1.05);
+}
+select{
+    padding: 10px;
+    margin: 5px;
+    background-color: aqua;
+}
+.Check-btn{
+    background: linear-gradient(#fffbc2, #fff700);
+}
+.Check-btn:hover{
+    background: linear-gradient(#ffe5bb, #fda400);
+}
+.Restart{
+    background: linear-gradient(#ffceee, #ff009d);
+}
+.Restart:hover{
+    background: linear-gradient(#ffcdfc, #ff00e6);
+}</style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Number Guessing Game</h1>
+        <input type="number" id="guess" placeholder="Enter number"><br>
+        <select id="difficulty" onchange="startGame()">
+    <option value="10">🟢 Easy (1-10)</option>
+    <option value="50">🔵 Medium (1-50)</option>
+    <option value="100">🔴 Hard (1-100)</option>
+</select><br>
+
+<div class="button">
+    <button onclick="startGame()">Start Game</button>
+    <button class="Check-btn"onclick="checkNumber()">Check</button>
+    <button class="Restart" onclick="restartGame()">Restart 🔄</button>
+</div>
+<p id="message"></p>
+
+    <script>
+        let randomNumber;
+let maxNumber = 10;
+let score = 0;
+let attempts = 0;
+
+function checkNumber() {
+
+    let userGuess = Number(document.getElementById("guess").value);
+    let message = document.getElementById("message");
+    if (attempts > 0) {
+    if (userGuess == randomNumber) {
+            message.innerText = "🎉 Correct! You Win! & attempts left: " + attempts;
+            document.querySelector(".container").style.background = "linear-gradient(#b6ffb3,#00ff6a)";
+            score++;
+            document.getElementById("guess").disabled = true;
+        }
+        else if (userGuess > randomNumber) {
+            attempts--;
+            message.innerText = "🔽 The number is $lower$ & attempts left: " + attempts;
+        } 
+else {
+            attempts--;
+            message.innerText = "🔼 The number is $higher$ & attempts left: " + attempts;
+}
+    }
+else{
+    message.innerText = "💀 Game Over! & the correct number was: " + randomNumber;
+    document.getElementById("guess").disabled = true;
+}
+}
+
+function restartGame() {
+    attempts = 5;
+    randomNumber = Math.floor(Math.random() * maxNumber) + 1;
+
+    document.getElementById("guess").disabled = false;
+    document.getElementById("guess").value = "";
+    document.getElementById("message").innerText = "";
+}
+
+function startGame() {
+    attempts = 5;
+    maxNumber = Number(document.getElementById("difficulty").value);
+    if (maxNumber == 10) {
+    attempts = 5;   
+}
+else if (maxNumber == 50) {
+    attempts = 10;   
+}
+else {
+    attempts = 20;  
+}
+    randomNumber = Math.floor(Math.random() * maxNumber) + 1;
+}
+    </script>
+
+</body>
+</html>
